@@ -6,6 +6,8 @@
 #
 #   cla.sh status PR   Sets the "Contributor licence agreement" commit status
 #                      on the head of pull request PR.
+#   cla.sh status-sha SHA
+#                      The same, for every open pull request whose head is SHA.
 #   cla.sh record PR   Appends the agreements given on the merged pull request
 #                      PR to signatures.jsonl in the current directory (a
 #                      checkout of the cla-signatures branch). Prints the
@@ -32,9 +34,16 @@ die() { echo "cla.sh: $*" >&2; exit 2; }
 
 cmd=${1:-}
 pr=${2:-}
-[[ $cmd == status || $cmd == record ]] || die "usage: cla.sh status|record PR"
-[[ $pr =~ ^[0-9]+$ ]] || die "PR must be a number"
 : "${REPO:?REPO is not set}"
+if [[ $cmd == status-sha ]]; then
+  [[ $pr =~ ^[0-9a-f]{40}$ ]] || die "SHA must be a full commit hash"
+  prs=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" | jq -rs --arg sha "$pr" 'add // [] | .[] | select(.head.sha == $sha) | .number')
+  [[ -n $prs ]] || { echo "No open pull request has head $pr."; exit 0; }
+  for n in $prs; do "$0" status "$n"; done
+  exit 0
+fi
+[[ $cmd == status || $cmd == record ]] || die "usage: cla.sh status|status-sha|record PR|SHA"
+[[ $pr =~ ^[0-9]+$ ]] || die "PR must be a number"
 exempt=" ${EXEMPT-${REPO%%/*}} "
 
 work=$(mktemp -d)
