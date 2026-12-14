@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Runs on every pull request with no permissions and does nothing else: when
+# it completes, the CLA workflow (cla.yml) checks the pull request with the
+# trusted code of the default branch.
+name: CLA request
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  request:
+    name: Ask for the contributor licence agreement check
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "The CLA workflow checks this pull request when this run completes."
