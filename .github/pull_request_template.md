@@ -4,6 +4,10 @@
 
 <!-- One intent per pull request. Link the issue, if there is one. -->
 
+## Artificial intelligence
+
+<!-- Say which parts, if any, were produced with artificial intelligence tools (section 8 of the CLA). -->
+
 ## Checklist
 
 - [ ] I previewed the change with `zola serve`, in a light and a dark colour scheme.

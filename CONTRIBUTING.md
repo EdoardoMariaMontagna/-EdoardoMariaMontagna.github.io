@@ -44,12 +44,12 @@ Every merge to `main` is published to the site within a few minutes.
 
 ## The Contributor Licence Agreement
 
-You keep the copyright in what you contribute. The [agreement](CLA.md) gives the maintainer a broad, permanent licence to use it, including the right to license it on other terms. Whatever is published stays available to everyone under the site's free licences.
+You keep the copyright in what you contribute. The [agreement](CLA.md), governed by Italian law, gives the maintainer a broad, permanent, non-exclusive licence to use it, including the right to license it on other terms. Whatever is published stays available to everyone under the site's free licences, and the rights that Italian copyright law reserves to authors, such as moral rights and, for text and images, fair remuneration, stay with you. If you used artificial intelligence tools, say which parts in the pull request.
 
 To agree, post this comment on your pull request, on a line of its own:
 
 ```
-I have read the Contributor Licence Agreement, version 1.0, and I agree to it.
+I have read the Contributor Licence Agreement, version 1.1, and I agree to it.
 ```
 
 The check then turns green. You only need to do this once: when your pull request is merged, your agreement is recorded on the `cla-signatures` branch and covers your later pull requests too. Every author of every commit in a pull request must have agreed, so the e-mail address of each commit must be linked to a GitHub account.
