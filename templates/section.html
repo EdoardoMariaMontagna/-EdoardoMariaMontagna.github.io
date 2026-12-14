@@ -1,0 +1,27 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block meta %}<meta name="description" content="{{ section.description or config.description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ section.title }}">{% endblock meta %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ section.title }}</h1>
+  {%- if section.description %}<p class="lead">{{ section.description }}</p>{% endif %}
+</header>
+{{ section.content | safe }}
+<section class="h-feed">
+  {%- if section.pages | length > 0 %}
+  <ol class="articles">
+  {%- for p in section.pages %}
+    {{ <article_line p={p} /> }}
+  {%- endfor %}
+  </ol>
+  {%- else %}
+  <p class="empty">{{ trans(key="no_articles", lang=lang) }}</p>
+  {%- endif %}
+  <p class="more"><a href="{{ get_url(path='atom.xml', lang=lang) }}" type="application/atom+xml">{{ trans(key="subscribe", lang=lang) }}</a></p>
+</section>
+{% endblock content %}

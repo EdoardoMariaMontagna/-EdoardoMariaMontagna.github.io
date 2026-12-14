@@ -1,0 +1,12 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block title %}{{ trans(key="not_found", lang=lang) }} · {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ trans(key="not_found", lang=lang) }}</h1>
+  <p class="lead">{{ trans(key="not_found_text", lang=lang) }}</p>
+</header>
+<p><a href="{{ get_url(path='@/_index.md') }}">{{ trans(key="back_home", lang=lang) }}</a></p>
+{% endblock content %}

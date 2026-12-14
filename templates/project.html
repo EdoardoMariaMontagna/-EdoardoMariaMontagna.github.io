@@ -1,0 +1,33 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block meta %}<meta name="description" content="{{ page.description }}">{% endblock meta %}
+{% block extra_head %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":{{ page.title | json_encode() | safe }},"description":{{ page.description | json_encode() | safe }},"url":{{ page.permalink | json_encode() | safe }},"codeRepository":{{ page.extra.repo | json_encode() | safe }},"license":{{ ("https://spdx.org/licenses/" ~ page.extra.licence ~ ".html") | json_encode() | safe }},"programmingLanguage":{{ page.extra.languages | json_encode() | safe }},"author":{"@type":"Person","name":{{ config.author | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }}}}</script>
+{% endblock extra_head %}
+{% block content %}
+<article class="project">
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+  <dl class="facts">
+    <dt>{{ trans(key="status", lang=lang) }}</dt><dd><span class="pill">{{ page.extra.status }}</span></dd>
+    <dt>{{ trans(key="stack", lang=lang) }}</dt><dd>{{ page.extra.stack | join(sep=" · ") }}</dd>
+    <dt>{{ trans(key="licence", lang=lang) }}</dt><dd><a href="https://spdx.org/licenses/{{ page.extra.licence }}.html">{{ page.extra.licence }}</a></dd>
+    <dt>{{ trans(key="started", lang=lang) }}</dt><dd>{{ page.extra.started }}</dd>
+    <dt>{{ trans(key="source_code", lang=lang) }}</dt><dd><a href="{{ page.extra.repo }}">{{ page.extra.repo | replace(from="https://", to="") }}</a></dd>
+    {%- if page.extra.releases %}
+    <dt>{{ trans(key="releases", lang=lang) }}</dt><dd><a href="{{ page.extra.releases }}">{{ page.extra.latest_release }}</a></dd>
+    {%- endif %}
+  </dl>
+  <div class="prose">
+  {{ page.content | safe }}
+  </div>
+</article>
+{% endblock content %}

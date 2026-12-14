@@ -1,0 +1,41 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ config.author | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }},"sameAs":[{{ config.extra.github | json_encode() | safe }}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ config.title }}">
+{% endblock extra_head %}
+{% block content %}
+<section class="intro h-card">
+  <h1 class="p-name"><a class="u-url" href="{{ section.permalink }}" rel="me">{{ config.author }}</a></h1>
+  <div class="lead p-note">{{ section.content | safe }}</div>
+</section>
+
+{%- set projects = get_section(path="projects/_index.md", lang="en") %}
+<section aria-labelledby="h-projects">
+  <h2 id="h-projects">{{ trans(key="projects", lang=lang) }}</h2>
+  <div class="cards">
+  {%- for p in projects.pages %}
+    {{ <project_card p={p} /> }}
+  {%- endfor %}
+  </div>
+  <p class="more"><a href="{{ projects.permalink }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ trans(key="all_projects", lang=lang) }} →</a></p>
+</section>
+
+{%- set articles = get_section(path="articles/_index.md", lang=lang) %}
+<section aria-labelledby="h-articles" class="h-feed">
+  <h2 id="h-articles" class="p-name">{{ trans(key="latest_articles", lang=lang) }}</h2>
+  {%- if articles.pages | length > 0 %}
+  <ol class="articles">
+  {%- for p in articles.pages[:5] %}
+    {{ <article_line p={p} /> }}
+  {%- endfor %}
+  </ol>
+  <p class="more"><a href="{{ articles.permalink }}">{{ trans(key="all_articles", lang=lang) }} →</a></p>
+  {%- else %}
+  <p class="empty">{{ trans(key="no_articles", lang=lang) }} <a href="{{ get_url(path='atom.xml', lang=lang) }}" type="application/atom+xml">{{ trans(key="subscribe", lang=lang) }}</a>.</p>
+  {%- endif %}
+</section>
+{% endblock content %}

@@ -1,0 +1,34 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+
+{#- A date in words, in the page's language. -#}
+{% component date(d, cls: string = "", @lang: string = "en") -%}
+<time{% if cls %} class="{{ cls }}"{% endif %} datetime="{{ d | date(format='%Y-%m-%d') }}">
+{{- d | date(format="d MMMM y", locale=("it-IT" if lang == "it" else "en-GB")) -}}
+</time>
+{%- endcomponent date %}
+
+{#- One project as a card: its own translation when there is one, else the English page. -#}
+{% component project_card(p: map, @lang: string = "en") -%}
+{%- set tr = [t for t in p.translations if t.lang == lang] | first -%}
+{%- set href = tr?.permalink or p.permalink -%}
+{%- set title = tr?.title or p.title -%}
+{%- set text_lang = lang if tr else "en" -%}
+<article class="card"{% if text_lang != lang %} lang="{{ text_lang }}"{% endif %}>
+  <h3><a href="{{ href }}"{% if text_lang != lang %} hreflang="{{ text_lang }}"{% endif %}>{{ title }}</a></h3>
+  <p>{{ p.description }}</p>
+  <p class="meta">
+    <span class="pill">{{ p.extra.status }}</span>
+    <span>{{ p.extra.stack | join(sep=" · ") }}</span>
+  </p>
+</article>
+{%- endcomponent project_card %}
+
+{#- One article as a line of a list. -#}
+{% component article_line(p: map, @lang: string = "en") -%}
+<li class="h-entry">
+  {{ <date d={p.date} cls="dt-published" /> }}
+  <a class="u-url p-name" href="{{ p.permalink }}">{{ p.title }}</a>
+</li>
+{%- endcomponent article_line %}

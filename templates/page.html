@@ -1,0 +1,35 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block meta %}<meta name="description" content="{{ page.description or config.description }}">{% endblock meta %}
+{% block extra_head %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title }}">
+{%- if page.description %}<meta property="og:description" content="{{ page.description }}">{% endif %}
+{%- if page.date %}<meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%d') }}">{% endif %}
+<link rel="stylesheet" href="{{ get_url(path='giallo-light.css', cachebust=true) }}" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="{{ get_url(path='giallo-dark.css', cachebust=true) }}" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | json_encode() | safe }},"inLanguage":{{ lang | json_encode() | safe }},"url":{{ page.permalink | json_encode() | safe }}{% if page.date %},"datePublished":{{ page.date | date(format='%Y-%m-%d') | json_encode() | safe }}{% endif %}{% if page.updated %},"dateModified":{{ page.updated | date(format='%Y-%m-%d') | json_encode() | safe }}{% endif %},"license":{{ config.extra.content_licence_url | json_encode() | safe }},"author":{"@type":"Person","name":{{ config.author | json_encode() | safe }},"url":{{ config.base_url | json_encode() | safe }}}}</script>
+{% endblock extra_head %}
+{% block content %}
+<article class="h-entry">
+  <header class="page-head">
+    <h1 class="p-name">{{ page.title }}</h1>
+    <p class="byline">
+      <a class="p-author h-card" href="{{ config.base_url }}">{{ config.author }}</a>
+      {%- if page.date %} · {{ <date d={page.date} cls="dt-published" /> }}{% endif %}
+      {%- if page.updated %} · {{ trans(key="updated", lang=lang) }} {{ <date d={page.updated} cls="dt-updated" /> }}{% endif %}
+    </p>
+  </header>
+  <div class="prose e-content">
+  {{ page.content | safe }}
+  </div>
+  {%- if page.taxonomies.tags %}
+  <p class="tags">{{ trans(key="tags", lang=lang) }}:
+  {%- for t in page.taxonomies.tags %} <a class="p-category" href="{{ get_taxonomy_url(kind='tags', term=t, lang=lang) }}">{{ t }}</a>{% endfor %}</p>
+  {%- endif %}
+  <a class="u-url" href="{{ page.permalink }}" hidden></a>
+</article>
+{% endblock content %}

@@ -1,0 +1,111 @@
+# SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Change this one line when the site moves to its own domain or server.
+base_url = "https://edoardomariamontagna.github.io"
+
+title = "Edoardo Maria Montagna"
+description = "Free, local-first software and writing by Edoardo Maria Montagna."
+default_language = "en"
+author = "Edoardo Maria Montagna"
+
+minify_html = true
+compile_sass = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+taxonomies = [{ name = "tags", feed = true }]
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+github_alerts = true
+lazy_async_image = true
+insert_anchor_links = "none"
+external_links_no_referrer = true
+
+[markdown.highlighting]
+error_on_missing_language = true
+# Classes, not inline colours: the Content-Security-Policy forbids inline styles.
+style = "class"
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+[extra]
+github = "https://github.com/EdoardoMariaMontagna"
+source = "https://github.com/EdoardoMariaMontagna/EdoardoMariaMontagna.github.io"
+code_licence = "AGPL-3.0-or-later"
+content_licence = "CC-BY-SA-4.0"
+content_licence_url = "https://creativecommons.org/licenses/by-sa/4.0/"
+
+[translations]
+skip = "Skip to content"
+main_nav = "Main"
+home = "Home"
+projects = "Projects"
+articles = "Articles"
+contributions = "Contributions to other projects"
+all_projects = "All projects"
+all_articles = "All articles"
+latest_articles = "Latest articles"
+no_articles = "The first articles are on their way. Subscribe to the feed to be told when they arrive."
+feed = "Feed"
+subscribe = "Subscribe via Atom"
+status = "Status"
+stack = "Built with"
+licence = "Licence"
+source_code = "Source code"
+releases = "Releases"
+started = "Started"
+tags = "Tags"
+read_in = "Read in English"
+lang_name = "English"
+published = "Published"
+updated = "Updated"
+licence_footer = "Text and images are licensed under"
+code_footer = "the code that builds this site under"
+source_link = "source"
+not_found = "Page not found"
+not_found_text = "This page does not exist, or no longer exists."
+back_home = "Back to the home page"
+
+[languages.it]
+title = "Edoardo Maria Montagna"
+description = "Software libero e local-first e articoli di Edoardo Maria Montagna."
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+taxonomies = [{ name = "tags", feed = true }]
+
+[languages.it.translations]
+skip = "Vai al contenuto"
+main_nav = "Principale"
+home = "Home"
+projects = "Progetti"
+articles = "Articoli"
+contributions = "Contributi ad altri progetti"
+all_projects = "Tutti i progetti"
+all_articles = "Tutti gli articoli"
+latest_articles = "Ultimi articoli"
+no_articles = "I primi articoli sono in arrivo. Iscriviti al feed per sapere quando escono."
+feed = "Feed"
+subscribe = "Iscriviti via Atom"
+status = "Stato"
+stack = "Tecnologie"
+licence = "Licenza"
+source_code = "Codice sorgente"
+releases = "Release"
+started = "Iniziato"
+tags = "Tag"
+read_in = "Leggi in italiano"
+lang_name = "Italiano"
+published = "Pubblicato"
+updated = "Aggiornato"
+licence_footer = "Testi e immagini sono distribuiti con licenza"
+code_footer = "il codice che genera il sito con licenza"
+source_link = "sorgente"
+not_found = "Pagina non trovata"
+not_found_text = "Questa pagina non esiste, o non esiste più."
+back_home = "Torna alla home"

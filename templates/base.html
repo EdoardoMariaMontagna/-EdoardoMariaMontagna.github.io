@@ -1,0 +1,66 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{%- set here = section or page or false -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+{%- block meta %}
+<meta name="description" content="{{ config.description }}">
+{%- endblock meta %}
+<meta name="author" content="{{ config.author }}">
+{%- if current_url is defined %}
+<link rel="canonical" href="{{ current_url }}">
+<meta property="og:url" content="{{ current_url }}">
+{%- endif %}
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="{% if lang == 'it' %}it_IT{% else %}en_GB{% endif %}">
+{%- if here and here.translations | length > 1 %}
+{%- for t in here.translations %}
+<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">
+{%- endfor %}
+{%- endif %}
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }} ({{ trans(key='lang_name', lang=lang) }})" href="{{ get_url(path='atom.xml', lang=lang) }}">
+<link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+{%- block extra_head %}{% endblock extra_head %}
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<link rel="me" href="{{ config.extra.github }}">
+<link rel="license" href="{{ config.extra.content_licence_url }}">
+</head>
+<body>
+<a class="skip" href="#main">{{ trans(key="skip", lang=lang) }}</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="{{ get_url(path='@/_index.md', lang=lang) }}" rel="home">{{ config.title }}</a>
+    <nav aria-label="{{ trans(key='main_nav', lang=lang) }}">
+      <ul>
+        <li><a href="{{ get_url(path='@/projects/_index.md', lang='en') }}"{% if lang != "en" %} hreflang="en"{% endif %}>{{ trans(key="projects", lang=lang) }}</a></li>
+        <li><a href="{{ get_url(path='@/articles/_index.md', lang=lang) }}">{{ trans(key="articles", lang=lang) }}</a></li>
+        {%- if here %}{% for t in here.translations %}{% if t.lang != lang %}
+        <li><a class="lang" href="{{ t.permalink }}" hreflang="{{ t.lang }}" lang="{{ t.lang }}">{{ trans(key="lang_name", lang=t.lang) }}</a></li>
+        {%- endif %}{% endfor %}{% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{% block content %}{% endblock content %}
+</main>
+<footer class="colophon">
+  <div class="wrap">
+    <p>© 2025–2026 {{ config.author }}.
+    {{ trans(key="licence_footer", lang=lang) }} <a href="{{ config.extra.content_licence_url }}" rel="license">CC BY-SA 4.0</a>;
+    {{ trans(key="code_footer", lang=lang) }} <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a>
+    (<a href="{{ config.extra.source }}">{{ trans(key="source_link", lang=lang) }}</a>).</p>
+    <p><a href="{{ get_url(path='atom.xml', lang=lang) }}" type="application/atom+xml">{{ trans(key="feed", lang=lang) }}</a>
+    · <a href="{{ config.extra.github }}" rel="me">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

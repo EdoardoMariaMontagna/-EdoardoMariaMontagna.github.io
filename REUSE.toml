@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Machine-readable licensing (https://reuse.software). Files that carry their
+# own SPDX header are covered by that header; this file covers the rest.
+version = 1
+
+# Writing: articles, project pages, documentation, images.
+[[annotations]]
+path = ["content/**", "README.md", "docs/**", "static/favicon.svg"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025-2026 Edoardo Maria Montagna"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Repository plumbing.
+[[annotations]]
+path = [".gitignore"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Edoardo Maria Montagna"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
