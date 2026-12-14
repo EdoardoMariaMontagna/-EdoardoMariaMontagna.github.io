@@ -1,0 +1,19 @@
+{#- SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+    SPDX-License-Identifier: AGPL-3.0-or-later
+-#}
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block meta %}<meta name="description" content="{{ page.description or config.description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title }}">{% endblock meta %}
+{% block content %}
+<article>
+  <header class="page-head">
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">
+  {{ page.content | safe }}
+  </div>
+</article>
+{% endblock content %}

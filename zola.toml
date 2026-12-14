@@ -71,6 +71,7 @@ source_link = "source"
 not_found = "Page not found"
 not_found_text = "This page does not exist, or no longer exists."
 back_home = "Back to the home page"
+acknowledgements = "Acknowledgements"
 
 [languages.it]
 title = "Edoardo Maria Montagna"
@@ -109,3 +110,4 @@ source_link = "sorgente"
 not_found = "Pagina non trovata"
 not_found_text = "Questa pagina non esiste, o non esiste più."
 back_home = "Torna alla home"
+acknowledgements = "Ringraziamenti"
