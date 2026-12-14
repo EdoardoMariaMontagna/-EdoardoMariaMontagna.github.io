@@ -24,7 +24,7 @@
 
 set -euo pipefail
 
-CLA_VERSION="1.0"
+CLA_VERSION="1.1"
 SENTENCE="I have read the Contributor Licence Agreement, version ${CLA_VERSION}, and I agree to it."
 CONTEXT="Contributor licence agreement"
 BRANCH="cla-signatures"
