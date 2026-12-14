@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 Edoardo Maria Montagna
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Contributor Licence Agreement. Every job runs the trusted code of the default
+# branch, never the code of the pull request, and reads the pull request only
+# through the GitHub API: that is what makes pull_request_target safe here.
+name: CLA
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, closed]
+  issue_comment:
+    types: [created, edited]
+
+permissions: {}
+
+concurrency:
+  group: cla-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the contributor licence agreement
+    if: >-
+      (github.event_name == 'pull_request_target' && github.event.action != 'closed') ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.issue.state == 'open')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Set the commit status
+        run: .github/scripts/cla.sh status "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+
+  record:
+    name: Record the agreements of a merged pull request
+    if: github.event_name == 'pull_request_target' && github.event.action == 'closed' && github.event.pull_request.merged
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: base
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: cla-signatures
+          path: signatures
+      - name: Append the agreements and lock the conversation
+        working-directory: signatures
+        run: |
+          added=$(../base/.github/scripts/cla.sh record "$PR")
+          if [ "$added" -gt 0 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add signatures.jsonl
+            git commit -m "Record the CLA agreements given on pull request #$PR"
+            git push
+            # Keep the comments that are the agreements as they were given.
+            gh api -X PUT "repos/$REPO/issues/$PR/lock" -f lock_reason=resolved
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}

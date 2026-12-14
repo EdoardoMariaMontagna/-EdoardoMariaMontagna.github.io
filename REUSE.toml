@@ -5,9 +5,9 @@
 # own SPDX header are covered by that header; this file covers the rest.
 version = 1
 
-# Writing: articles, project pages, documentation, images.
+# Text and images: articles, project pages, documentation, the favicon.
 [[annotations]]
-path = ["content/**", "README.md", "docs/**", "static/favicon.svg"]
+path = ["content/**", "README.md", "CONTRIBUTING.md", "CLA.md", "docs/**", ".github/pull_request_template.md", "static/favicon.svg"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2025-2026 Edoardo Maria Montagna"
 SPDX-License-Identifier = "CC-BY-SA-4.0"

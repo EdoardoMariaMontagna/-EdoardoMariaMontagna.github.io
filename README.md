@@ -40,10 +40,14 @@ zola build   # the site, in public/
 
 Every push to `main` is built and published to GitHub Pages by [the Site workflow](.github/workflows/site.yml), which also checks that every file states its copyright and licence.
 
+## Contributing
+
+Improvements are welcome through pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md). Contributors agree to the [Contributor Licence Agreement](CLA.md) once, by posting a comment.
+
 ## Licences
 
-- **Writing** (articles, project pages, documentation, images) is licensed under [Creative Commons Attribution-ShareAlike 4.0 International](LICENSES/CC-BY-SA-4.0.txt) (CC BY-SA 4.0).
-- **Code** (templates, stylesheet, configuration, workflows) is licensed under the [GNU Affero General Public License, version 3 or any later version](LICENSES/AGPL-3.0-or-later.txt) (AGPL-3.0-or-later).
+- **Text and images** (articles, project pages, documentation, the favicon) are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](LICENSES/CC-BY-SA-4.0.txt) (CC BY-SA 4.0).
+- **Everything else** (templates, stylesheet, configuration, scripts, workflows) is licensed under the [GNU Affero General Public License, version 3 or any later version](LICENSES/AGPL-3.0-or-later.txt) (AGPL-3.0-or-later).
 
 Every file states which applies, either in its own header or in [REUSE.toml](REUSE.toml).
 
